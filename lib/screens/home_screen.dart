@@ -8,6 +8,9 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text("My Todos", style: TextStyle(fontWeight: FontWeight.bold)),
+        actions: [
+          IconButton(onPressed: (){}, icon: Icon(Icons.exit_to_app))
+        ],
       ),
       body: Center(
         child: Text("Hi",),
