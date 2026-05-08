@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_todo_list_app/constants/colors.dart';
 import 'package:flutter_todo_list_app/screens/home_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();  // Checks if all the widgets are initialized
+  
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform); // Once all the widgets are initialized, initialize firebase app
+  
   runApp(const MyApp());
 }
 
@@ -61,7 +67,7 @@ class MyApp extends StatelessWidget {
           ),
         ),
       ),
-      home: HomeScreen()
+      home: HomeScreen(),
     );
   }
 }
